@@ -1,0 +1,6 @@
+{
+  "name": "HA Entity Report Card",
+  "filename": "ha-entity-report-card.js",
+  "content_in_root": true,
+  "homeassistant": "2025.1.0"
+}
