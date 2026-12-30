@@ -52,7 +52,7 @@ time_controls: true
 
 ## Für andere Benutzer freigeben
 
-Administratoren sehen alle Berichte. Für andere Benutzer, zum Beispiel ein Tablet an der Wand, gibst du Berichte in der App unter „Berichte, Dashboard“ einzeln frei. Sie können nur ansehen, nichts ändern.
+Administratoren sehen alle Berichte. Für andere Benutzer, zum Beispiel ein Tablet an der Wand, gibst du Berichte in der App unter „Berichte, Entity Report Card“ einzeln frei. Sie können nur ansehen, nichts ändern.
 
 ## Wenn etwas hakt
 
@@ -60,7 +60,7 @@ Administratoren sehen alle Berichte. Für andere Benutzer, zum Beispiel ein Tabl
 |---|---|
 | App wurde nicht gefunden | App installieren und starten. Bei ungewöhnlicher Kennung `app` eintragen. |
 | App ist zu alt | App auf Version 1.12 oder neuer aktualisieren. |
-| Nicht freigegeben | Als Administrator in der App unter „Berichte, Dashboard“ freigeben. |
+| Nicht freigegeben | Als Administrator in der App unter „Berichte, Entity Report Card“ freigeben. |
 | Karte fehlt in der Auswahl | Seite neu laden, bei der Companion-App den Frontend-Cache leeren. |
 
 ## Lizenz
@@ -80,6 +80,6 @@ Administratoren sehen alle Berichte. Für andere Benutzer, zum Beispiel ein Tabl
 
 **Set up:** edit your dashboard, add the card “HA Entity Report” and choose report and period. The table above lists all options for YAML.
 
-**Other users:** administrators see all reports. Release reports for everyone else in the app under “Reports, Dashboard”. They can only view them.
+**Other users:** administrators see all reports. Release reports for everyone else in the app under “Reports, Entity Report Card”. They can only view them.
 
 Licensed under the [GNU AGPL-3.0](LICENSE). The card contains no third-party code. Home Assistant is a trademark of the Open Home Foundation, there is no affiliation. Please report security issues [privately](SECURITY.md).
