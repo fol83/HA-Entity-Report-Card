@@ -8,6 +8,8 @@ Deutsch, [English](#english)
 
 <img src="docs/karten.webp" alt="Zwei Berichte als Karten auf dem Dashboard, hell und dunkel" width="820">
 
+<img src="docs/zuhause.webp" alt="Mein Zuhause als Karte: gezeichnetes Haus mit Kosten, Verbrauch und Balkendiagrammen" width="820">
+
 Alle Bilder zeigen erfundene Daten.
 
 ## Das brauchst du
@@ -50,6 +52,15 @@ period: this_year
 time_controls: true
 ```
 
+**Dein Haus aufs Dashboard:** Mit dem Bericht `std-zuhause` („Mein Zuhause“, ab App-Version 1.23) zeigt die Karte dein gezeichnetes Haus mit Zahlen und Diagrammen. Er steht zur Auswahl, sobald du in der App die Fragen unter „Mein Zuhause“ beantwortet hast. Mit `blocks` wählst du Teile aus: `haus`, `werte`, `zahlen`, `anteile`, `monate`, `solar`.
+
+```yaml
+type: custom:ha-entity-report-card
+report: std-zuhause
+period: this_year
+blocks: [haus, werte, monate]
+```
+
 ## Für andere Benutzer freigeben
 
 Administratoren sehen alle Berichte. Für andere Benutzer, zum Beispiel ein Tablet an der Wand, gibst du Berichte in der App unter „Berichte, Entity Report Card“ einzeln frei. Sie können nur ansehen, nichts ändern.
@@ -79,6 +90,8 @@ Administratoren sehen alle Berichte. Für andere Benutzer, zum Beispiel ein Tabl
 **Install with HACS:** open HACS, choose “Custom repositories” in the menu, enter `https://github.com/fol83/HA-Entity-Report-Card` with the type “Dashboard”, download the card and reload the page. **By hand:** put `ha-entity-report-card.js` into the `www` folder and add `/local/ha-entity-report-card.js` as a JavaScript module under Settings, Dashboards, Resources.
 
 **Set up:** edit your dashboard, add the card “HA Entity Report” and choose report and period. The table above lists all options for YAML.
+
+**Your house on the dashboard:** choose the report `std-zuhause` (“My home”, app version 1.23 or later) to show your drawn house with figures and charts. It appears once you have answered the questions under “My home” in the app. Use `blocks` to pick parts: `haus` (house), `werte` (consumption), `zahlen` (key figures), `anteile` (ring), `monate` (bars), `solar`.
 
 **Other users:** administrators see all reports. Release reports for everyone else in the app under “Reports, Entity Report Card”. They can only view them.
 
