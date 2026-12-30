@@ -3,22 +3,22 @@
  * https://github.com/fol83/HA-Entity-Report-Card
  * Lizenz: GNU AGPL-3.0
  */
-const VERSION = '1.0.0';
-const NAME = 'ha-entity-report-card', ABSENDER = 'ha-entity-report';
+const VERSION = '1.1.0';
+const NAME = 'ha-entity-report-card', HAUS = 'ha-entity-report-home-card', ZUHAUSE = 'std-zuhause', ABSENDER = 'ha-entity-report';
 // Installiert über das GitHub-Projekt oder als lokale App
 const APPS = ['822c351a_ha_entity_report', 'local_ha_entity_report'];
 const ZEIT = { today: 'heute', yesterday: 'gestern', last_7_days: '7tage', last_30_days: '30tage', last_365_days: '365tage', this_month: 'monat', last_month: 'vormonat', this_year: 'jahr', last_year: 'vorjahr' };
 
 const TEXTE = {
   de: {
-    beschreibung: 'Zeigt einen Bericht aus der App „HA Entity Report“.', laden: 'Bericht wird geladen', nochmal: 'Noch einmal versuchen', oeffnen: 'App öffnen',
+    beschreibung: 'Zeigt einen Bericht aus der App „HA Entity Report“.', haus: 'Mein Zuhause', h_haus: 'Dein gezeichnetes Haus mit Kosten, Verbrauch und Balkendiagrammen aus der App „HA Entity Report“.', keinHaus: 'Beantworte in der App „HA Entity Report“ (ab Version 1.23) die Fragen unter „Mein Zuhause“, dann erscheint hier dein Haus.', gesperrt: '„Mein Zuhause“ ist für dich nicht freigegeben. Ein Administrator kann das in der App unter „Berichte, Entity Report Card“ ändern.', laden: 'Bericht wird geladen', nochmal: 'Noch einmal versuchen', oeffnen: 'App öffnen',
     keineApp: 'Die App „HA Entity Report“ wurde nicht gefunden. Installiere und starte sie, dann erscheint hier dein Bericht.', aus: 'Die App „HA Entity Report“ läuft nicht. Starte sie unter Einstellungen, Apps.', alt: 'Die App „HA Entity Report“ ist zu alt für diese Karte. Aktualisiere sie auf Version 1.12 oder neuer.', keiner: 'Wähl in den Einstellungen der Karte einen Bericht aus.', stumm: 'Der Bericht antwortet nicht. Prüfe, ob die App läuft.', keinHaos: 'Diese Karte braucht Home Assistant OS oder eine überwachte Installation.',
     report: 'Bericht', period: 'Zeitraum', blocks: 'Nur diese Teile zeigen', title: 'Überschrift', show_header: 'Überschrift zeigen', time_controls: 'Zeitraum auf der Karte umschalten', height: 'Feste Höhe in Pixel', refresh: 'Neu laden alle … Minuten',
     h_blocks: 'Ohne Auswahl erscheint der ganze Bericht.', h_title: 'Leer lassen für den Namen des Berichts.', h_height: 'Leer lassen, dann passt sich die Karte dem Inhalt an.', standard: 'Standardseite',
     today: 'Heute', yesterday: 'Gestern', last_7_days: 'Letzte 7 Tage', last_30_days: 'Letzte 30 Tage', last_365_days: 'Letzte 365 Tage', this_month: 'Dieser Monat', last_month: 'Letzter Monat', this_year: 'Dieses Jahr', last_year: 'Letztes Jahr',
   },
   en: {
-    beschreibung: 'Shows a report from the app “HA Entity Report”.', laden: 'Loading report', nochmal: 'Try again', oeffnen: 'Open app',
+    beschreibung: 'Shows a report from the app “HA Entity Report”.', haus: 'My home', h_haus: 'Your drawn house with costs, consumption and bar charts from the app “HA Entity Report”.', keinHaus: 'Answer the questions under “My home” in the app “HA Entity Report” (version 1.23 or later) to see your house here.', gesperrt: '“My home” is not released for you. An administrator can change this in the app under “Reports, Entity Report Card”.', laden: 'Loading report', nochmal: 'Try again', oeffnen: 'Open app',
     keineApp: 'The app “HA Entity Report” was not found. Install and start it to see your report here.', aus: 'The app “HA Entity Report” is not running. Start it under Settings, Apps.', alt: 'The app “HA Entity Report” is too old for this card. Update it to version 1.12 or later.', keiner: 'Choose a report in the card settings.', stumm: 'The report does not respond. Check that the app is running.', keinHaos: 'This card needs Home Assistant OS or a supervised installation.',
     report: 'Report', period: 'Period', blocks: 'Show only these parts', title: 'Title', show_header: 'Show title', time_controls: 'Switch the period on the card', height: 'Fixed height in pixels', refresh: 'Reload every … minutes',
     h_blocks: 'With no selection the whole report is shown.', h_title: 'Leave empty to use the name of the report.', h_height: 'Leave empty and the card adapts to its content.', standard: 'Standard page',
@@ -115,6 +115,7 @@ class HaEntityReportCard extends HTMLElement {
       const a = await app(this.#hass, c.app); this.#slug = a.slug; await oeffne(this.#hass, neu);
       const l = await lies(this.#hass, a, 'api/karte'); if (uid !== this.#uid) return;
       if (!c.report) throw new Hinweis(t.keiner);
+      if (c.report === ZUHAUSE && !l.berichte.some((x) => x.id === ZUHAUSE)) throw new Hinweis(l.admin ? t.keinHaus : t.gesperrt);
       const q = new URLSearchParams({ karte: uid, bericht: c.report, zeitraum: ZEIT[c.period], zeitwahl: c.time_controls ? '1' : '', nur: (c.blocks || []).join(',') }), f = document.createElement('iframe');
       f.src = `${a.url}?${q}`; f.title = c.title || l.berichte.find((x) => x.id === c.report)?.name || NAME; f.style.colorScheme = this.#hass.themes?.darkMode ? 'dark' : 'light';
       rolle.classList.toggle('fest', Boolean(c.height)); rolle.style.height = c.height ? `${Number(c.height)}px` : ''; rolle.style.flex = c.height ? 'none' : '';
@@ -137,6 +138,12 @@ class HaEntityReportCard extends HTMLElement {
     f.style.colorScheme = dunkel ? 'dark' : 'light';
     f.contentWindow?.postMessage({ an: ABSENDER, dunkel, schrift: s.fontFamily, farben: { ink: v('--primary-text-color'), soft: v('--secondary-text-color'), line: v('--divider-color'), card: v('--ha-card-background') || v('--card-background-color'), paper: v('--ha-card-background') || v('--card-background-color') } }, location.origin);
   }
+}
+
+/** Dieselbe Karte, in der Auswahl gleich mit dem gezeichneten Haus */
+class HaEntityReportHomeCard extends HaEntityReportCard {
+  static getStubConfig() { return { report: ZUHAUSE, period: 'this_year', blocks: ['haus', 'werte', 'monate'] }; }
+  setConfig(c) { super.setConfig({ report: ZUHAUSE, ...c }); }
 }
 
 /* ---------- Einstellungen ---------- */
@@ -175,7 +182,7 @@ class HaEntityReportCardEditor extends HTMLElement {
 }
 
 if (!customElements.get(NAME)) {
-  customElements.define(NAME, HaEntityReportCard); customElements.define(`${NAME}-editor`, HaEntityReportCardEditor);
-  window.customCards = window.customCards || []; window.customCards.push({ type: NAME, name: 'HA Entity Report', description: texte().beschreibung, preview: true, documentationURL: 'https://github.com/fol83/HA-Entity-Report-Card' });
+  customElements.define(NAME, HaEntityReportCard); customElements.define(HAUS, HaEntityReportHomeCard); customElements.define(`${NAME}-editor`, HaEntityReportCardEditor);
+  window.customCards = window.customCards || []; window.customCards.push({ type: NAME, name: 'HA Entity Report', description: texte().beschreibung, preview: true, documentationURL: 'https://github.com/fol83/HA-Entity-Report-Card' }, { type: HAUS, name: `HA Entity Report: ${texte().haus}`, description: texte().h_haus, preview: true, documentationURL: 'https://github.com/fol83/HA-Entity-Report-Card' });
   console.info(`%c HA Entity Report Card %c ${VERSION} `, 'background:#1c1c1e;color:#fff', 'background:#257de0;color:#fff');
 }

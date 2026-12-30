@@ -52,11 +52,10 @@ period: this_year
 time_controls: true
 ```
 
-**Dein Haus aufs Dashboard:** Mit dem Bericht `std-zuhause` („Mein Zuhause“, ab App-Version 1.23) zeigt die Karte dein gezeichnetes Haus mit Zahlen und Diagrammen. Er steht zur Auswahl, sobald du in der App die Fragen unter „Mein Zuhause“ beantwortet hast. Mit `blocks` wählst du Teile aus: `haus`, `werte`, `zahlen`, `anteile`, `monate`, `solar`.
+**Dein Haus aufs Dashboard:** Wähl beim Hinzufügen die Karte „HA Entity Report: Mein Zuhause“. Sie zeigt dein gezeichnetes Haus mit Zahlen und Diagrammen, sobald du in der App (ab Version 1.23) die Fragen unter „Mein Zuhause“ beantwortet hast. Mit `blocks` wählst du Teile aus: `haus`, `werte`, `zahlen`, `anteile`, `monate`, `solar`.
 
 ```yaml
-type: custom:ha-entity-report-card
-report: std-zuhause
+type: custom:ha-entity-report-home-card
 period: this_year
 blocks: [haus, werte, monate]
 ```
@@ -71,6 +70,7 @@ Administratoren sehen alle Berichte. Für andere Benutzer, zum Beispiel ein Tabl
 |---|---|
 | App wurde nicht gefunden | App installieren und starten. Bei ungewöhnlicher Kennung `app` eintragen. |
 | App ist zu alt | App auf Version 1.12 oder neuer aktualisieren. |
+| Das Haus erscheint nicht | In der App die Fragen unter „Mein Zuhause“ beantworten, die App braucht Version 1.23 oder neuer. |
 | Nicht freigegeben | Als Administrator in der App unter „Berichte, Entity Report Card“ freigeben. |
 | Karte fehlt in der Auswahl | Seite neu laden, bei der Companion-App den Frontend-Cache leeren. |
 
@@ -91,7 +91,7 @@ Administratoren sehen alle Berichte. Für andere Benutzer, zum Beispiel ein Tabl
 
 **Set up:** edit your dashboard, add the card “HA Entity Report” and choose report and period. The table above lists all options for YAML.
 
-**Your house on the dashboard:** choose the report `std-zuhause` (“My home”, app version 1.23 or later) to show your drawn house with figures and charts. It appears once you have answered the questions under “My home” in the app. Use `blocks` to pick parts: `haus` (house), `werte` (consumption), `zahlen` (key figures), `anteile` (ring), `monate` (bars), `solar`.
+**Your house on the dashboard:** add the card “HA Entity Report: My home” (`custom:ha-entity-report-home-card`, app version 1.23 or later) to show your drawn house with figures and charts. It appears once you have answered the questions under “My home” in the app. Use `blocks` to pick parts: `haus` (house), `werte` (consumption), `zahlen` (key figures), `anteile` (ring), `monate` (bars), `solar`.
 
 **Other users:** administrators see all reports. Release reports for everyone else in the app under “Reports, Entity Report Card”. They can only view them.
 
